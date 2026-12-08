@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ڕاپۆرتا کۆمبوونا ئاسایی - لقی ١٨ (شێلادزێ)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+      background: #e5e7eb;
+      color: #000;
+      direction: rtl;
+      padding: 10px;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      max-width: 820px;
+      margin: 0 auto 14px auto;
+      background: #facc15;
+      color: #111827;
+      padding: 10px 16px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: #111827;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-primary:hover {
+      background: #1f2937;
+    }
+
+    .btn-lock {
+      background: #fff;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .login-card {
+      max-width: 440px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 28px 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .pdk-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px auto;
+      background: #fef08a;
+      border: 2px solid #eab308;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: #854d0e;
+    }
+
+    .login-card h2 {
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      color: #4b5563;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #111827;
+    }
+
+    .error-msg {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .admin-box {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.25);
+    }
+
+    .admin-box h3 {
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    .toggle-status-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: opacity 0.15s;
+    }
+
+    .toggle-status-btn:hover {
+      opacity: 0.94;
+    }
+
+    .logo-picker-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f9fafb;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .logo-preview-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid #eab308;
+      background: #e7cb54;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-preview-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .branch-pins-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      margin-top: 6px;
+    }
+
+    .branch-pin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
+
+    .branch-pin-item span {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .branch-pin-item input {
+      width: 85px;
+      padding: 4px 8px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      text-align: center;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    #report-wrapper {
+      display: none;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .active-branch-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .paper-page {
+      background: #fff;
+      width: 100%;
+      min-height: 1120px;
+      padding: 26px 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      position: relative;
+      line-height: 1.95;
+      font-size: 15px;
+      font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .top-banner-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      width: 100%;
+      direction: rtl;
+    }
+
+    .header-right {
+      grid-column: 1;
+      text-align: right;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #000;
+      justify-self: start;
+    }
+
+    .emblem-circle {
+      grid-column: 2;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px solid #eab308;
+      background: #e7cb54;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      justify-self: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .emblem-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .en-header {
+      grid-column: 3;
+      direction: ltr;
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #000;
+      justify-self: end;
+    }
+
+    .header-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    .paren-group {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      vertical-align: baseline;
+      max-width: 100%;
+    }
+
+    .inline-input {
+      border: none;
+      border-bottom: 1.5px dotted #111;
+      font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      background: transparent;
+      color: #000;
+      padding: 0 3px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .inline-input:focus {
+      background: #fef9c3;
+    }
+
+    .w-xs { width: 42px; }
+    .w-sm { width: 52px; }
+    .w-md { width: 82px; }
+    .w-lg { width: 118px; }
+
+    .double-box {
+      border: 4px double #000;
+      padding: 14px 16px;
+      margin-top: 8px;
+    }
+
+    .centered-subject {
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.9;
+    }
+
+    .salutation {
+      text-align: center;
+      font-weight: 700;
+      font-size: 16.5px;
+      margin: 8px 0 10px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-text {
+      line-height: 2.05;
+      font-size: 14.5px;
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      line-height: 1.9;
+    }
+
+    .sub-item {
+      padding-right: 10px;
+      margin-bottom: 6px;
+      line-height: 2;
+      font-size: 14.5px;
+    }
+
+    .numbered-line {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-right: 12px;
+    }
+
+    .numbered-line .num-lbl {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .text-area-lines {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px dotted #666;
+      font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 2;
+      resize: vertical;
+      background: transparent;
+      outline: none;
+      padding: 2px 4px;
+    }
+
+    .text-area-lines:focus {
+      background: #fef9c3;
+    }
+
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .sig-box {
+      background: #fafafa;
+      border: 1px dashed #9ca3af;
+      border-radius: 10px;
+      padding: 12px 10px;
+    }
+
+    .sig-box input {
+      width: 95%;
+      margin-top: 10px;
+      border: none;
+      border-bottom: 1.5px solid #111;
+      background: transparent;
+      text-align: center;
+      font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      padding: 4px;
+    }
+
+    .sig-box input:focus {
+      background: #fef9c3;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+
+    .report-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+    }
+
+    .report-table th,
+    .report-table td {
+      border: 1.5px solid #000;
+      padding: 8px 4px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .report-table th {
+      background: #f9fafb;
+      font-weight: 700;
+    }
+
+    .report-table td input {
+      width: 100%;
+      border: none;
+      text-align: center;
+      font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: transparent;
+      outline: none;
+    }
+
+    .report-table td input:focus {
+      background: #fef9c3;
+    }
+
+    .submit-container {
+      max-width: 820px;
+      margin: 16px auto 40px auto;
+      text-align: center;
+    }
+
+    .btn-send {
+      width: 100%;
+      max-width: 360px;
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 15px 28px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+      transition: background 0.2s;
+    }
+
+    .btn-send:hover {
+      background: #047857;
+    }
+
+    .btn-send:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .send-status {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 6px;
+      }
+      .paper-page {
+        padding: 12px 9px;
+        font-size: 13px;
+        line-height: 1.9;
+        min-height: auto;
+      }
+      .top-banner-row {
+        gap: 6px;
+      }
+      .header-right {
+        font-size: 10.5px;
+        line-height: 1.45;
+      }
+      .emblem-circle {
+        width: 58px;
+        height: 58px;
+      }
+      .en-header {
+        font-size: 8.8px;
+        line-height: 1.32;
+      }
+      .header-meta-row {
+        gap: 3px;
+      }
+      .double-box {
+        padding: 10px 7px;
+      }
+      .salutation {
+        font-size: 15px;
+      }
+      .intro-text, .sub-item {
+        font-size: 12.8px;
+        line-height: 1.95;
+      }
+      .sub-item {
+        padding-right: 4px;
+      }
+      .numbered-line {
+        padding-right: 6px;
+      }
+      .inline-input {
+        font-size: 12.5px;
+        padding: 0 2px;
+      }
+      .w-xs { width: 34px; }
+      .w-sm { width: 40px; }
+      .w-md { width: 64px; }
+      .w-lg { width: 84px; }
+      .signatures-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .branch-pins-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar" id="topBar" onclick="handleTopBarTripleClick()">
+    <span style="font-weight:700; font-size:16px; color:#111827; user-select:none;">راپورت</span>
+  </div>
+
+  <div class="login-card" id="loginCard">
+    <div class="pdk-box">PDK</div>
+    <h2>چوونەژوور بۆ ڕاپۆرتا کۆمبوونا ئاسایی</h2>
+    <p>تکایە بنکە هەڵبژێرە و ژمارا نهێنی یا تایبەت ب بنکەیێ خۆ بنڤیسە</p>
+
+    <div id="closedNotice" class="error-msg">
+      فۆرم ژ لایێ سەرپەرشتیاری ڤە هاتیە گرتن (OFF).
+    </div>
+
+    <div id="loginError" class="error-msg">
+      ژمارا نهێنی یا ڤی بنکەی هەڵەیە! تکایە ژمارا دروست بنڤیسە.
+    </div>
+
+    <div class="form-group">
+      <label for="branchSelect">هەڵبژاردنا بنکەی (١ تا ١١)</label>
+      <select id="branchSelect" onchange="document.getElementById('loginError').style.display='none'">
+        <option value="١">بنکەیێ ١</option>
+        <option value="٢">بنکەیێ ٢</option>
+        <option value="٣">بنکەیێ ٣</option>
+        <option value="٤">بنکەیێ ٤</option>
+        <option value="٥">بنکەیێ ٥</option>
+        <option value="٦">بنکەیێ ٦</option>
+        <option value="٧">بنکەیێ ٧</option>
+        <option value="٨">بنکەیێ ٨</option>
+        <option value="٩">بنکەیێ ٩</option>
+        <option value="١٠">بنکەیێ ١٠</option>
+        <option value="١١">بنکەیێ ١١</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="userPinInput">ژمارا نهێنی یا بنکەی</label>
+      <input type="password" id="userPinInput" placeholder="••••" inputmode="numeric" onkeydown="if(event.key==='Enter') unlockForm()" />
+    </div>
+
+    <button type="button" class="btn-primary" onclick="unlockForm()">ڤەکرنا فۆرمی ڕاپۆرتێ</button>
+  </div>
+
+  <div class="admin-modal" id="adminModal">
+    <div class="admin-box">
+      <h3>کۆنترۆڵا سەرپەرشتیاری</h3>
+      <div class="form-group">
+        <label>دۆخی فۆرمێ (بە یەک کلیک)</label>
+        <button type="button" id="toggleStatusBtn" class="toggle-status-btn" onclick="toggleFormStatus()">
+          سیستەم داخراوە (OFF) — کلیک بکە بۆ کاراکردن
+        </button>
+        <input type="hidden" id="adminStatusSelect" value="OFF" />
+      </div>
+
+      <div class="form-group">
+        <label for="adminLogoInput">گۆڕینی لۆگۆی سەرەوەی ناوەڕاست</label>
+        <div class="logo-picker-box">
+          <div class="logo-preview-circle">
+            <img id="adminLogoPreview" src="" alt="لۆگۆ" />
+          </div>
+          <input type="file" id="adminLogoInput" accept="image/*" onchange="handleAdminLogoChange(event)" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>ژمارا نهێنی یا هەر ١١ بنکەیان (ب جودا):</label>
+        <div class="branch-pins-grid" id="branchPinsContainer"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="adminBotToken">Telegram Bot Token</label>
+        <input type="text" id="adminBotToken" dir="ltr" />
+      </div>
+      <div class="form-group">
+        <label for="adminChatId">Telegram Chat ID</label>
+        <input type="text" id="adminChatId" dir="ltr" />
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button type="button" class="btn-primary" onclick="saveAdminSettings()">پاشەکەوتکردن</button>
+        <button type="button" class="btn-lock" style="width:100%; margin-top:6px; color:#fff; background:#374151; border:none;" onclick="closeAdminModal()">داخستن</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="report-wrapper">
+    <div class="active-branch-banner">
+      <div style="font-size: 14px; font-weight: 700; color: #78350f;">
+        فۆرم بۆ <span id="activeBranchLabel">بنکەیێ ١</span> چالاکە؛ خانێن ناڤ و کەوانان پڕ بکە.
+      </div>
+      <button type="button" class="btn-lock" id="lockBtn" onclick="lockForm()">قوفڵکردن</button>
+    </div>
+
+    <div id="pdf-content">
+
+      <!-- ==================== پەڕەی یەکەم ==================== -->
+      <div class="paper-page" id="page-1">
+        <div class="top-banner-row">
+          <div class="header-right">
+            <div>پارتی دیموکراتی کوردستان</div>
+            <div>لقی ١٨ <span class="paren-group">( ل . ن . شێلادزێ )</span></div>
+            <div class="header-meta-row">
+              <span>رێکخراوا <span class="paren-group">( <input type="text" class="inline-input w-md" value="ریی شین" /> )</span></span>
+              <span>بنکا <span class="paren-group">( <input type="text" id="p1_bnka" class="inline-input w-sm" /> )</span></span>
+              <span>ژمارە <span class="paren-group">( <input type="text" id="p1_jmara" class="inline-input w-xs" /> )</span></span>
+            </div>
+          </div>
+
+          <div class="emblem-circle">
+            <img id="reportLogoImg" src="data:image/jpeg;base64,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" alt="لۆگۆ" />
+          </div>
+
+          <div class="en-header">
+            <div>Kurdistan Demokratic Party</div>
+            <div>Gulan Regional committe</div>
+            <div>Information</div>
+          </div>
+        </div>
+
+        <div class="double-box">
+          <div class="centered-subject">
+            بۆ/ رێکخراوا <span class="paren-group">( <input type="text" class="inline-input w-md" value="ریی شین" /> )</span> به رێز
+          </div>
+          <div class="centered-subject">
+            ب/ راپۆرتا کۆمبوونا ئاسایی
+          </div>
+
+          <div class="salutation">ســــــــــلافەکا شۆرەشگیرانە :-</div>
+
+          <div class="intro-text">
+            دگەل نڤیسینا مەدا راپۆرتا کۆمبوونا بنەکا مە یا هەیڤا <span class="paren-group">( <input type="text" class="inline-input w-md" placeholder="٢٠٢٦/  /" /> )</span>، دەمژمێر <span class="paren-group">( <input type="text" class="inline-input w-xs" /> )</span> ل <span class="paren-group">( <input type="text" class="inline-input w-md" /> )</span> ژ لایێ بەرپرسێ بنەکێ ڤە هەڤال <span class="paren-group">( <input type="text" class="inline-input w-lg" /> )</span> ب ئامادەبوونا <span class="paren-group">( <input type="text" class="inline-input w-xs" /> )</span> هەڤالان. ل دەستپێکا کۆمبوونێ دەقیقەک راوەستان وەک رێزگرتن بۆ گیانێ پاکێ شەهیدان و سەروەرێ وان بارزانیێ نەمر و ئیدریسێ هەردەم ساخ؛ پاشان ئەڤ خالێن ل خارێ بوونە بابەتێن کۆمبوونا مە:
+          </div>
+
+          <div class="section-title">١ ـ راوەستیان لسەر نڤیسینێن هاتی و چوویی :</div>
+          <div class="sub-item">• هاتی <span class="paren-group">( <input type="text" class="inline-input w-xs" /> )</span></div>
+          <div class="sub-item">• چوویی <span class="paren-group">( <input type="text" class="inline-input w-xs" /> )</span></div>
+
+          <div class="section-title">٢ ـ مفا وەرگرتن ژ بابەتێن رەوشەنبیری :-</div>
+          <textarea class="text-area-lines" rows="1"></textarea>
+
+          <div class="section-title">٣ ـ رێکخستی کرنا داتایێن بنەکێ بۆ سەرخۆدا :-</div>
+          <div class="sub-item">
+            أـ ئەندامێن سەر ١٨ سالی تا ٢٨ سال یێن نێر <span class="paren-group">( <input type="text" inputmode="numeric" id="m_18_28" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            مێ <span class="paren-group">( <input type="text" inputmode="numeric" id="f_18_28" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            سەرجەمێ وان <span class="paren-group">( <input type="text" id="tot_18_28" class="inline-input w-xs" readonly /> )</span> .
+          </div>
+          <div class="sub-item">
+            ب ـ ئەندامێن سەر ٢٩ سالی یێن نێر <span class="paren-group">( <input type="text" inputmode="numeric" id="m_29" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            مێ <span class="paren-group">( <input type="text" inputmode="numeric" id="f_29" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            سەرجەمێ وان <span class="paren-group">( <input type="text" id="tot_29" class="inline-input w-xs" readonly /> )</span> .
+          </div>
+          <div class="sub-item">
+            پ ـ سەرجەمێ بنەکێ گشتی ئەندام <span class="paren-group">( <input type="text" inputmode="numeric" id="mem_count" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            پالیوراو <span class="paren-group">( <input type="text" inputmode="numeric" id="cand_count" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            سەرجەمێ وان <span class="paren-group">( <input type="text" id="tot_mem_cand" class="inline-input w-xs" readonly /> )</span> .
+          </div>
+          <div class="sub-item">
+            ت ـ هاتنە رێزی نێر <span class="paren-group">( <input type="text" inputmode="numeric" id="rez_m" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            مێ <span class="paren-group">( <input type="text" inputmode="numeric" id="rez_f" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            سەرجەمێ وان <span class="paren-group">( <input type="text" id="tot_rez" class="inline-input w-xs" readonly /> )</span> .
+          </div>
+          <div class="sub-item">
+            ج ـ ژمارا هەڤالێن ئامادەی کۆمبوونێ <span class="paren-group">( <input type="text" inputmode="numeric" id="att_present" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            یێن ئامادە نەبووی <span class="paren-group">( <input type="text" inputmode="numeric" id="att_absent" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            سەرجەمێ وان <span class="paren-group">( <input type="text" id="att_total" class="inline-input w-xs" readonly /> )</span> .
+          </div>
+          <div class="sub-item">
+            ح ـ ژمارا چالاکیان بۆ هەڤتەکی <span class="paren-group">( <input type="text" inputmode="numeric" id="act_weekly" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span> .
+          </div>
+          <div class="sub-item">
+            خ ـ سەرجەمێ ئابوونان بۆ هەڤتەکی <span class="paren-group">( <input type="text" id="sub_weekly" class="inline-input w-md" /> )</span> هزار دینار .
+          </div>
+          <div class="sub-item">
+            د ـ ژمارا هەڤالێن ئابوونە دای <span class="paren-group">( <input type="text" inputmode="numeric" id="fin_paid" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            یێن ئابوونە نە دای <span class="paren-group">( <input type="text" inputmode="numeric" id="fin_unpaid" class="inline-input w-xs calc-p1" oninput="syncCalculations()" /> )</span>
+            سەرجەمێ وان <span class="paren-group">( <input type="text" id="fin_total" class="inline-input w-xs" readonly /> )</span> .
+          </div>
+          <div class="sub-item">
+            ز ـ ئابوونە پارێ پێنقی دای <span class="paren-group">( <input type="text" id="fin_penq" class="inline-input w-sm" /> )</span> هزار دینار ،
+            یێ گەهشتی <span class="paren-group">( <input type="text" id="fin_amount" class="inline-input w-sm calc-p1" oninput="syncCalculations()" /> )</span> هزار دینار .
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== پەڕەی دووەم ==================== -->
+      <div class="paper-page" id="page-2">
+        <div class="section-title">٤ ـ سه ره ده ريا دگه ل پاليوراوان و چاوانيا هه لسه نگاندنا وان :</div>
+        <textarea class="text-area-lines" rows="3"></textarea>
+
+        <div class="section-title">٥ ـ به شه ك ژوان كاروچالاكىێن بنه كى ئه نجام داى ل سنورى خو :</div>
+        <div class="numbered-line">
+          <span class="num-lbl">١ -</span>
+          <input type="text" class="inline-input" style="width: 100%; text-align: right;" />
+        </div>
+        <div class="numbered-line">
+          <span class="num-lbl">٢ -</span>
+          <input type="text" class="inline-input" style="width: 100%; text-align: right;" />
+        </div>
+        <div class="numbered-line">
+          <span class="num-lbl">٣ -</span>
+          <input type="text" class="inline-input" style="width: 100%; text-align: right;" />
+        </div>
+        <div class="numbered-line">
+          <span class="num-lbl">٤ -</span>
+          <input type="text" class="inline-input" style="width: 100%; text-align: right;" />
+        </div>
+        <div class="numbered-line">
+          <span class="num-lbl">٥ -</span>
+          <input type="text" class="inline-input" style="width: 100%; text-align: right;" />
+        </div>
+
+        <div class="section-title">٦ ـ چاوانيا مفا وه رگرتنى ژ بابه تێن گشتى و تايبه تى :</div>
+        <textarea class="text-area-lines" rows="3"></textarea>
+
+        <div class="section-title">٧ ـ پێشنيار :</div>
+        <textarea class="text-area-lines" rows="3"></textarea>
+
+        <div style="margin-top: 26px; font-weight: 700; font-size: 15px;">
+          ناوی لێپرسراوی بنکە و جێگرەکان:
+        </div>
+
+        <div class="signatures-grid">
+          <div class="sig-box">
+            <div>ناوی لێپرسراوی بنکە</div>
+            <input type="text" id="sig_head_name" placeholder="ناوی لێپرسراوی بنکە" />
+          </div>
+          <div class="sig-box">
+            <div>ناوی جێگری یەکەم</div>
+            <input type="text" id="sig_deputy1_name" placeholder="ناوی جێگری یەکەم" />
+          </div>
+          <div class="sig-box">
+            <div>ناوی جێگری دووەم</div>
+            <input type="text" id="sig_deputy2_name" placeholder="ناوی جێگری دووەم" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== پەڕەی سێیەم ==================== -->
+      <div class="paper-page" id="page-3">
+        <div class="table-scroll">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th colspan="3">ژمارا ئەندامێن ١٨ تا ٢٨</th>
+                <th colspan="3">ژمارا ئەندامێن ٢٩ و سەردا</th>
+                <th rowspan="2">سەرجەمێ گشتی ئەندامان</th>
+                <th colspan="3">هاتنە ڕێز</th>
+                <th rowspan="2">ژمارا هەڤالێن بەشدار د کۆمبوونێ</th>
+                <th rowspan="2">ژمارا هەڤالێن نە بەشدار د کۆمبوونێ</th>
+              </tr>
+              <tr>
+                <th>نێر</th>
+                <th>مێ</th>
+                <th>سەرجەم</th>
+                <th>نێر</th>
+                <th>مێ</th>
+                <th>سەرجەم</th>
+                <th>نێر</th>
+                <th>مێ</th>
+                <th>سەرجەم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" id="t1_18_28_m" /></td>
+                <td><input type="text" id="t1_18_28_f" /></td>
+                <td><input type="text" id="t1_18_28_total" readonly /></td>
+                <td><input type="text" id="t1_29_m" /></td>
+                <td><input type="text" id="t1_29_f" /></td>
+                <td><input type="text" id="t1_29_total" readonly /></td>
+                <td><input type="text" id="t1_total" readonly /></td>
+                <td><input type="text" id="t1_rez_m" /></td>
+                <td><input type="text" id="t1_rez_f" /></td>
+                <td><input type="text" id="t1_rez_total" readonly /></td>
+                <td><input type="text" id="t1_present" oninput="syncFromTable1()" /></td>
+                <td><input type="text" id="t1_unexcused" oninput="syncFromTable1()" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-scroll">
+          <table class="report-table" style="min-width: 440px;">
+            <thead>
+              <tr>
+                <th>ژمارا چالاکیێن بنکێ</th>
+                <th>سەرجەمێ ئابوونان</th>
+                <th>ژمارا ئێن ئابوونە دای</th>
+                <th>ژمارا ئێن ئابوونە نە دای</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" id="t2_activities" /></td>
+                <td><input type="text" id="t2_amount" /></td>
+                <td><input type="text" id="t2_paid" /></td>
+                <td><input type="text" id="t2_unpaid" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="submit-container">
+      <button type="button" id="sendBtn" class="btn-send" onclick="sendReportToTelegram()">ناردن</button>
+      <div id="sendStatus" class="send-status"></div>
+    </div>
+  </div>
+
+  <script>
+    const BRANCH_KEYS = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '١٠', '١١'];
+    const FIXED_BOT_TOKEN = '9119637081:AAGeDSyyfiZZ_-OFL7cNL5751kPZUc8iUN8';
+    const FIXED_CHAT_ID = '1023950192';
+    const DEFAULT_LOGO_SRC = document.getElementById('reportLogoImg').getAttribute('src');
+    const STORAGE_KEY = 'kdp_report_cfg_v5';
+
+    let pendingLogoDataUrl = null;
+
+    const DEFAULT_CONFIG = {
+      status: 'OFF',
+      branchPins: {
+        '١': '1001',
+        '٢': '1002',
+        '٣': '1003',
+        '٤': '1004',
+        '٥': '1005',
+        '٦': '1006',
+        '٧': '1007',
+        '٨': '1008',
+        '٩': '1009',
+        '١٠': '1010',
+        '١١': '1011'
+      },
+      adminPin: '9999',
+      botToken: FIXED_BOT_TOKEN,
+      chatId: FIXED_CHAT_ID,
+      logoSrc: DEFAULT_LOGO_SRC
+    };
+
+    localStorage.removeItem('kdp_report_cfg_v2');
+    localStorage.removeItem('kdp_report_cfg_v3');
+    localStorage.removeItem('kdp_report_cfg_v4');
+
+    function normalizeDigits(val) {
+      if (val === undefined || val === null) return '';
+      return String(val).trim()
+        .replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)])
+        .replace(/[۰-۹]/g, d => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]);
+    }
+
+    function toArabicDigits(val) {
+      if (val === undefined || val === null || val === '') return '';
+      return String(val)
+        .replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)])
+        .replace(/[۰-۹]/g, d => '٠١٢٣٤٥٦٧٨٩'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]);
+    }
+
+    function toInt(val) {
+      const normalized = normalizeDigits(val);
+      const num = parseInt(normalized, 10);
+      return Number.isNaN(num) ? 0 : num;
+    }
+
+    // هەر ژمارەیەکی ئینگلیزی (0-9) کە لە ناو فۆرمەکەدا بنووسرێت راستەوخۆ دەبێتە عەرەبی/کوردی (٠-٩)
+    document.addEventListener('input', function(e) {
+      const el = e.target;
+      if (el && el.closest && el.closest('#pdf-content') && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && !el.readOnly) {
+        const converted = toArabicDigits(el.value);
+        if (el.value !== converted) {
+          const start = el.selectionStart;
+          const end = el.selectionEnd;
+          el.value = converted;
+          if (start !== null && end !== null) {
+            try { el.setSelectionRange(start, end); } catch (_) {}
+          }
+        }
+      }
+    }, true);
+
+    function getConfig() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const mergedPins = Object.assign({}, DEFAULT_CONFIG.branchPins, saved.branchPins || {});
+      return {
+        status: saved.status || DEFAULT_CONFIG.status,
+        branchPins: mergedPins,
+        adminPin: DEFAULT_CONFIG.adminPin,
+        botToken: (saved.botToken && saved.botToken.trim()) ? saved.botToken.trim() : FIXED_BOT_TOKEN,
+        chatId: (saved.chatId && saved.chatId.trim()) ? saved.chatId.trim() : FIXED_CHAT_ID,
+        logoSrc: (saved.logoSrc && saved.logoSrc.trim()) ? saved.logoSrc.trim() : DEFAULT_LOGO_SRC
+      };
+    }
+
+    function applySavedLogo() {
+      const cfg = getConfig();
+      const mainLogo = document.getElementById('reportLogoImg');
+      if (mainLogo && cfg.logoSrc) {
+        mainLogo.src = cfg.logoSrc;
+      }
+    }
+
+    function handleAdminLogoChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        pendingLogoDataUrl = e.target.result;
+        document.getElementById('adminLogoPreview').src = pendingLogoDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateStatusUI() {
+      const cfg = getConfig();
+      const closedNotice = document.getElementById('closedNotice');
+      if (closedNotice) {
+        closedNotice.style.display = cfg.status === 'ON' ? 'none' : 'block';
+      }
+    }
+
+    function refreshAdminStatusButton() {
+      const current = document.getElementById('adminStatusSelect').value;
+      const btn = document.getElementById('toggleStatusBtn');
+      if (!btn) return;
+      if (current === 'ON') {
+        btn.textContent = 'سیستەم کارایە (ON) — کلیک بکە بۆ داخستن';
+        btn.style.background = '#059669';
+      } else {
+        btn.textContent = 'سیستەم داخراوە (OFF) — کلیک بکە بۆ کاراکردن';
+        btn.style.background = '#dc2626';
+      }
+    }
+
+    function toggleFormStatus() {
+      const input = document.getElementById('adminStatusSelect');
+      input.value = input.value === 'ON' ? 'OFF' : 'ON';
+      refreshAdminStatusButton();
+    }
+
+    function unlockForm() {
+      const cfg = getConfig();
+      if (cfg.status !== 'ON') {
+        document.getElementById('closedNotice').style.display = 'block';
+        return;
+      }
+      const pin = document.getElementById('userPinInput').value.trim();
+      const branch = document.getElementById('branchSelect').value;
+      const expectedPin = cfg.branchPins[branch];
+      const err = document.getElementById('loginError');
+
+      if (pin && normalizeDigits(pin) === normalizeDigits(expectedPin)) {
+        err.style.display = 'none';
+        document.getElementById('loginCard').style.display = 'none';
+        document.getElementById('report-wrapper').style.display = 'block';
+        document.getElementById('activeBranchLabel').textContent = `بنکەیێ ${branch}`;
+        document.getElementById('p1_jmara').value = branch;
+        if (!document.getElementById('p1_bnka').value.trim()) {
+          document.getElementById('p1_bnka').value = branch;
+        }
+      } else {
+        err.style.display = 'block';
+      }
+    }
+
+    function renderAdminBranchPins(branchPins) {
+      const container = document.getElementById('branchPinsContainer');
+      container.innerHTML = '';
+      BRANCH_KEYS.forEach(b => {
+        const div = document.createElement('div');
+        div.className = 'branch-pin-item';
+        div.innerHTML = `
+          <span>بنکەیێ ${b}</span>
+          <input type="text" id="pin_branch_${b}" value="${branchPins[b] || ''}" inputmode="numeric" />
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function openAdminAuth() {
+      const cfg = getConfig();
+      const entered = prompt('کۆدی سەرپەرشتیاری بنووسە:');
+      if (entered === cfg.adminPin) {
+        pendingLogoDataUrl = null;
+        document.getElementById('adminLogoInput').value = '';
+        document.getElementById('adminLogoPreview').src = cfg.logoSrc;
+        document.getElementById('adminStatusSelect').value = cfg.status;
+        refreshAdminStatusButton();
+        renderAdminBranchPins(cfg.branchPins);
+        document.getElementById('adminBotToken').value = cfg.botToken;
+        document.getElementById('adminChatId').value = cfg.chatId;
+        document.getElementById('adminModal').style.display = 'flex';
+      } else if (entered !== null) {
+        alert('کۆدی سەرپەرشتیاری هەڵەیە!');
+      }
+    }
+
+    function closeAdminModal() {
+      pendingLogoDataUrl = null;
+      document.getElementById('adminModal').style.display = 'none';
+    }
+
+    function saveAdminSettings() {
+      const currentCfg = getConfig();
+      const updatedPins = {};
+      BRANCH_KEYS.forEach(b => {
+        const val = document.getElementById(`pin_branch_${b}`).value.trim();
+        updatedPins[b] = val || DEFAULT_CONFIG.branchPins[b];
+      });
+
+      const newCfg = {
+        status: document.getElementById('adminStatusSelect').value,
+        branchPins: updatedPins,
+        botToken: document.getElementById('adminBotToken').value.trim() || FIXED_BOT_TOKEN,
+        chatId: document.getElementById('adminChatId').value.trim() || FIXED_CHAT_ID,
+        logoSrc: pendingLogoDataUrl || currentCfg.logoSrc || DEFAULT_LOGO_SRC
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(newCfg));
+      applySavedLogo();
+      updateStatusUI();
+      closeAdminModal();
+      alert('ڕێکخستن و ژمارە نهێنییەکانی هەر ١١ بنکەکە پاشەکەوت کران.');
+    }
+
+    function lockForm() {
+      document.getElementById('report-wrapper').style.display = 'none';
+      document.getElementById('loginCard').style.display = 'block';
+      document.getElementById('userPinInput').value = '';
+    }
+
+    function syncCalculations() {
+      const m18 = toInt(document.getElementById('m_18_28').value);
+      const f18 = toInt(document.getElementById('f_18_28').value);
+      const tot18 = m18 + f18;
+      document.getElementById('tot_18_28').value = tot18 ? toArabicDigits(tot18) : '';
+
+      const m29 = toInt(document.getElementById('m_29').value);
+      const f29 = toInt(document.getElementById('f_29').value);
+      const tot29 = m29 + f29;
+      document.getElementById('tot_29').value = tot29 ? toArabicDigits(tot29) : '';
+
+      const mem = toInt(document.getElementById('mem_count').value);
+      const cand = toInt(document.getElementById('cand_count').value);
+      const totMemCand = mem + cand;
+      document.getElementById('tot_mem_cand').value = totMemCand ? toArabicDigits(totMemCand) : '';
+
+      const rezM = toInt(document.getElementById('rez_m').value);
+      const rezF = toInt(document.getElementById('rez_f').value);
+      const totRez = rezM + rezF;
+      document.getElementById('tot_rez').value = totRez ? toArabicDigits(totRez) : '';
+
+      const present = toInt(document.getElementById('att_present').value);
+      const absent = toInt(document.getElementById('att_absent').value);
+      const totAtt = present + absent;
+      document.getElementById('att_total').value = totAtt ? toArabicDigits(totAtt) : '';
+
+      const paid = toInt(document.getElementById('fin_paid').value);
+      const unpaid = toInt(document.getElementById('fin_unpaid').value);
+      const totFin = paid + unpaid;
+      document.getElementById('fin_total').value = totFin ? toArabicDigits(totFin) : '';
+
+      document.getElementById('t1_18_28_m').value = toArabicDigits(document.getElementById('m_18_28').value);
+      document.getElementById('t1_18_28_f').value = toArabicDigits(document.getElementById('f_18_28').value);
+      document.getElementById('t1_18_28_total').value = tot18 ? toArabicDigits(tot18) : '';
+
+      document.getElementById('t1_29_m').value = toArabicDigits(document.getElementById('m_29').value);
+      document.getElementById('t1_29_f').value = toArabicDigits(document.getElementById('f_29').value);
+      document.getElementById('t1_29_total').value = tot29 ? toArabicDigits(tot29) : '';
+
+      document.getElementById('t1_rez_m').value = toArabicDigits(document.getElementById('rez_m').value);
+      document.getElementById('t1_rez_f').value = toArabicDigits(document.getElementById('rez_f').value);
+      document.getElementById('t1_rez_total').value = totRez ? toArabicDigits(totRez) : '';
+
+      document.getElementById('t1_present').value = toArabicDigits(document.getElementById('att_present').value);
+      document.getElementById('t1_unexcused').value = toArabicDigits(document.getElementById('att_absent').value);
+      document.getElementById('t1_total').value = totAtt ? toArabicDigits(totAtt) : '';
+
+      document.getElementById('t2_activities').value = toArabicDigits(document.getElementById('act_weekly').value);
+      document.getElementById('t2_paid').value = toArabicDigits(document.getElementById('fin_paid').value);
+      document.getElementById('t2_unpaid').value = toArabicDigits(document.getElementById('fin_unpaid').value);
+      document.getElementById('t2_amount').value = toArabicDigits(document.getElementById('fin_amount').value);
+    }
+
+    function syncFromTable1() {
+      const p = toInt(document.getElementById('t1_present').value);
+      const u = toInt(document.getElementById('t1_unexcused').value);
+      const tot = p + u;
+      document.getElementById('t1_total').value = tot ? toArabicDigits(tot) : '';
+    }
+
+    async function buildReportPdfBlob() {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4'
+      });
+
+      const pages = [
+        document.getElementById('page-1'),
+        document.getElementById('page-2'),
+        document.getElementById('page-3')
+      ];
+
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      const margin = 6;
+      const usableWidth = pdfWidth - margin * 2;
+      const usableHeight = pdfHeight - margin * 2;
+
+      for (let i = 0; i < pages.length; i++) {
+        const pageEl = pages[i];
+        const canvas = await html2canvas(pageEl, {
+          scale: 2.5,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: Math.max(820, pageEl.scrollWidth),
+          onclone: (clonedDoc) => {
+            clonedDoc.documentElement.setAttribute('dir', 'rtl');
+            clonedDoc.documentElement.setAttribute('lang', 'ku');
+            clonedDoc.body.style.direction = 'rtl';
+            clonedDoc.body.style.fontFamily = "'Noto Naskh Arabic', Tahoma, Arial, sans-serif";
+            const clonedPage = clonedDoc.getElementById(pageEl.id);
+            if (clonedPage) {
+              clonedPage.style.width = '820px';
+              clonedPage.style.minHeight = '1120px';
+              clonedPage.style.padding = '26px 30px';
+              clonedPage.style.fontSize = '15px';
+              clonedPage.style.lineHeight = '1.95';
+              clonedPage.style.boxShadow = 'none';
+              clonedPage.style.margin = '0';
+            }
+            clonedDoc.querySelectorAll('.table-scroll').forEach(sc => {
+              sc.style.overflow = 'visible';
+            });
+            clonedDoc.querySelectorAll('input, textarea').forEach(inp => {
+              inp.style.fontFamily = "'Noto Naskh Arabic', Tahoma, Arial, sans-serif";
+              inp.value = toArabicDigits(inp.value);
+            });
+          }
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.96);
+        const imgProps = pdf.getImageProperties(imgData);
+        let renderWidth = usableWidth;
+        let renderHeight = (imgProps.height * renderWidth) / imgProps.width;
+
+        if (renderHeight > usableHeight) {
+          renderHeight = usableHeight;
+          renderWidth = (imgProps.width * renderHeight) / imgProps.height;
+        }
+
+        const xOffset = (pdfWidth - renderWidth) / 2;
+        if (i > 0) {
+          pdf.addPage();
+        }
+        pdf.addImage(imgData, 'JPEG', xOffset, margin, renderWidth, renderHeight, undefined, 'FAST');
+      }
+
+      return pdf.output('blob');
+    }
+
+    async function sendReportToTelegram() {
+      const cfg = getConfig();
+      const sendBtn = document.getElementById('sendBtn');
+      const statusEl = document.getElementById('sendStatus');
+      const branch = document.getElementById('p1_jmara').value.trim() || document.getElementById('branchSelect').value;
+
+      statusEl.textContent = '';
+
+      if (!cfg.botToken || !cfg.chatId) {
+        statusEl.style.color = '#dc2626';
+        statusEl.textContent = '❌ Bot Token یان Chat ID دیاری نەکراوە!';
+        return;
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'ناردن';
+
+      try {
+        const pdfBlob = await buildReportPdfBlob();
+
+        const formData = new FormData();
+        formData.append('chat_id', cfg.chatId);
+        formData.append('document', pdfBlob, `Raporta-Bnka-${branch}.pdf`);
+        formData.append('caption', `ڕاپۆرتا کۆمبوونا ئاسایی - بنکەیێ (${branch}) - لقی ١٨`);
+
+        const response = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendDocument`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.ok) {
+          statusEl.style.color = '#059669';
+          statusEl.textContent = '✅ راپۆرت هاتە هنارتن!';
+        } else {
+          throw new Error(result.description || 'هەڵە د ناردنێ دا ڕویدا');
+        }
+      } catch (error) {
+        statusEl.style.color = '#dc2626';
+        statusEl.textContent = '❌ ناردن سەرکەوتوو نەبوو: ' + error.message;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'ناردن';
+      }
+    }
+
+    let topBarClickCount = 0;
+    let topBarClickTimer = null;
+
+    function handleTopBarTripleClick() {
+      topBarClickCount++;
+      clearTimeout(topBarClickTimer);
+      topBarClickTimer = setTimeout(() => {
+        topBarClickCount = 0;
+      }, 900);
+
+      if (topBarClickCount >= 3) {
+        topBarClickCount = 0;
+        clearTimeout(topBarClickTimer);
+        openAdminAuth();
+      }
+    }
+
+    applySavedLogo();
+    updateStatusUI();
+  </script>
+</body>
+</html>
